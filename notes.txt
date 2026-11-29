@@ -1,0 +1,22 @@
+MobileNet is a CNN that google designed to run fast and effiecently on small devices like ohones or UAVs.
+as the image shows, Movile net is powerful and can be compared with ResNet50 in terms of lightweigt + only 5% less top1 acc
+
+Backbone and head: the backbone describes the image; the head classifies it.
+
+
+Forzen VS. Non-Frozen:
+
+Frozen backbone:-
+The backbone's weights are locked, so they don't change during training.
+It keeps seeing images exactly the way it learned on ImageNet.
+Only the head is trained.
+It's fast and simple, but the "eyes" can't learn solar-panel details like fine dust texture.
+In your project: step 1. It confused Clean, Dusty and Bird-drop (13 of 18 errors).
+
+Not frozen (fine-tuning):-
+The backbone's weights are unlocked and keep learning on your solar panel images.
+It adjusts its "eyes" to notice solar-panel-specific patterns.
+Both the backbone and the head are trained. The backbone learns slowly (a 10× smaller learning rate) so it doesn't forget its ImageNet knowledge.
+In your project: steps 2–4. It made 34% fewer soiling mix-ups.
+
+frozen means we only teach the decision; not frozen means we also retrain the eyes.
